@@ -143,7 +143,7 @@ func _fade_dim(target_alpha: float, seconds: float) -> void:
 	var dim_tween := create_tween()
 	dim_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	dim_tween.tween_property(countdown_dim, "modulate:a", target_alpha, seconds)
-	
+
 func _show_popup(text: String, color: Color, hold_seconds: float) -> void:
 	if count_tween:
 		count_tween.kill()
