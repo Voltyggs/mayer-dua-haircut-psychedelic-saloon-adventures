@@ -8,6 +8,7 @@ var volume_label: Label
 var volume_slider: HSlider
 var background_option: OptionButton
 var labels: Array[Label] = []
+var style_option = OptionButton
 
 func _ready() -> void:
 	_build_panel()
@@ -53,6 +54,16 @@ func _build_panel() -> void:
 	background_option.select(Globals.background_index)
 	background_option.item_selected.connect(_on_background_selected)
 	content.add_child(background_option)
+	
+	content.add_child(_make_label("Background style"))
+	style_option = OptionButton.new()
+	style_option.custom_minimum_size = Vector2(content_width, 52)
+	style_option.add_theme_font_size_override("font_size", 24)
+	for i in backgrounds.style_count():
+		style_option.add_item(backgrounds.style_name(i).capitalize(), i)
+	style_option.select(Globals.background_style)
+	style_option.item_selected.connect(_on_style_selected)
+	content.add_child(style_option)
 
 func _make_label(text: String) -> Label:
 	var label := Label.new()
@@ -81,14 +92,20 @@ func _refresh_theme() -> void:
 	for label in labels:
 		label.add_theme_color_override("font_color", text_color)
 
-	background_option.add_theme_color_override("font_color", text_color)
-	background_option.add_theme_color_override("font_hover_color", text_color)
-	background_option.add_theme_color_override("font_pressed_color", text_color)
-	background_option.add_theme_color_override("font_focus_color", text_color)
-	background_option.add_theme_stylebox_override("normal", _dropdown_box(control_color))
-	background_option.add_theme_stylebox_override("hover", _dropdown_box(control_color))
-	background_option.add_theme_stylebox_override("pressed", _dropdown_box(control_color))
-	background_option.add_theme_stylebox_override("focus", _dropdown_box(control_color))
+	for dropdown in [background_option, style_option]:
+		dropdown.add_theme_color_override("font_color", text_color)
+		dropdown.add_theme_color_override("font_hover_color", text_color)
+		dropdown.add_theme_color_override("font_pressed_color", text_color)
+		dropdown.add_theme_color_override("font_focus_color", text_color)
+		dropdown.add_theme_stylebox_override("normal", _dropdown_box(control_color))
+		dropdown.add_theme_stylebox_override("hover", _dropdown_box(control_color))
+		dropdown.add_theme_stylebox_override("pressed", _dropdown_box(control_color))
+		dropdown.add_theme_stylebox_override("focus", _dropdown_box(control_color))
+
+func _on_style_selected(index:int) -> void:
+	Globals.background_style = index
+	Globals.save_data()
+	queue_redraw()
 
 func _dropdown_box(color: Color) -> StyleBoxFlat:
 	var style := _box(color, 12)
