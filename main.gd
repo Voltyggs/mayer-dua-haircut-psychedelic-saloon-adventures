@@ -33,7 +33,7 @@ var countdown_label := Label.new()
 var countdown_beat_seconds := 0.5
 var countdown_value := -1
 var countdown_done := false
-var count_tween := Tween.new()
+var count_tween : Tween
 var countdown_dim := ColorRect.new()
 var dim_layer := CanvasLayer.new()
 
@@ -149,7 +149,7 @@ func _show_popup(text: String, color: Color, hold_seconds: float) -> void:
 		count_tween.kill()
 	countdown_label.text = text
 	countdown_label.visible = true
-	countdown_label.modulate = Color(color.r, color.g, 0.0)
+	countdown_label.modulate = Color(color.r, color.g, color.b, 0.0)
 	countdown_label.scale = Vector2(2.2, 2.2)
 	count_tween = create_tween()
 	count_tween.set_parallel(true)
@@ -185,6 +185,7 @@ func toggle_hud(paused: bool) -> void:
 	
 func _on_pause_visibility_changed() -> void:
 	toggle_hud(pause_menu.visible)
+	hud_layer.visible = not pause_menu.visible
 	if pause_menu.visible:
 		_countdown_away()
 		_fade_dim(0.0, 0.25)
@@ -262,9 +263,6 @@ func _process(delta: float) -> void:
 		_end_game()
 		
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		get_tree().paused = not get_tree().paused
-		pause_menu.visible = get_tree().paused
 	if event.is_action_pressed("restart"):
 		get_tree().paused = false
 		get_tree().reload_current_scene()
