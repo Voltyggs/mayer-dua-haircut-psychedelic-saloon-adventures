@@ -87,8 +87,6 @@ func _on_visibility_changed() -> void:
 	tween.set_parallel(true)
 	tween.tween_property(card, "modulate:a", 1.0, 0.18)
 	tween.tween_property(card, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	if buttons.size() > 0:
-		buttons[0].grab_focus()
 
 func _text_block(parent: Node, text: String, pos: Vector2, box: Vector2, font_size: int, color: Color) -> Label:
 	var label = Label.new()

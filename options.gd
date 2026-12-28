@@ -110,7 +110,7 @@ func _on_style_selected(index:int) -> void:
 func _dropdown_box(color: Color) -> StyleBoxFlat:
 	var style := _box(color, 12)
 	style.content_margin_left = 18
-	style.content_margin_right = 18
+	style.content_margin_right = 18	
 	return style
 
 func _box(color: Color, radius: int) -> StyleBoxFlat:
